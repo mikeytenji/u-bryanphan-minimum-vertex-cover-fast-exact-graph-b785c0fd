@@ -29,7 +29,10 @@ average and minimum degree:
 - **Everything else** is solved as a maximum clique of the complement
   graph, MCS style: a greedy colouring bound with vertices packed as
   `v | colour << 6`, branching from the highest colour downwards,
-  seeded by a greedy independent set in increasing-degree order.
+  seeded by a greedy independent set in increasing-degree order. The
+  colouring loop tracks each colour class as a mask, removes a vertex
+  and its complement-neighbours through closed adjacency in one
+  operation, and writes into a preallocated order array.
 
 The dispatch keeps each family on the graphs where it wins:
 planted/reducible and sparse graphs cascade through the degree-2
